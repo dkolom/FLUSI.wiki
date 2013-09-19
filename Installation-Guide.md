@@ -38,6 +38,10 @@ edit the file makeinc:
     LDFLAGS= -O3 -L${HOME}/src/fftw/lib -lfftw3 -lm
     INCL = -I${HOME}/src/fftw/include
 
+Then just make:
+
+   make
+
 Tell flusi where to find P3DFFT:
 
     export P3DFFT_ROOT=${HOME}/src/p3dfft/
