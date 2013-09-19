@@ -7,15 +7,15 @@ FFTW is the basic fast Fourier transform. It is used by P3DFFT, which is actuall
 Note on many machines, FFTW is already installed, but you still have to worry about linking it to flusi. It's not really hard to install FFTW, so we suggest you simply install it in your home folder.
 
     cd $HOME  
-    mkdir src
-    cd src/
+    mkdir src/fftw
+    cd src/fftw
     wget http://www.fftw.org/fftw-3.3.3.tar.gz  
     tar vxzf fftw-3.3.3.tar.gz  
-    ./configure --prefix=$HOME/src --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
+    ./configure --prefix=$HOME/src/fftw --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
     make
     make install
     # this will tell flusi where to find FFTW:
-    export FFT_ROOT=$HOME/src
+    export FFT_ROOT=$HOME/src/fftw
 
 ## Install P3DFFT
 Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW++ anyways, no effort was made to upgrade P3DFFT to the latest version. Note this version flips around indices of the arrays in fortran, so be careful when working in Fourier space.
@@ -24,17 +24,22 @@ Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW
 Flusi saves most of its output in *.h5 files, since the HDF5 library solved previous problems with the domain decomposition. HDF5 handels the ordering of data for us.
 As for FFTW, on many machines this can be installed from the official software repos. In this case, it is sufficient to tell Flusi where HDF5 lives:   
 
-    export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/
+    export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/"
+
+If HDF5 is properly installed, your compiler already knows where to find it (this was the case on my Fedora 18 system). Then you can just leave the path empty:
+
+    export HDF_ROOT=""
 
 This is, of course, only an example (from the mesocentre). As for FFTW, you might want to install HDF in your home directory:   
 
-    cd $HOME/src
+    cd $HOME/src/p3dfft
     wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.11.tar.gz
     tar vxzf hdf5-1.8.11.tar.gz
     CC=mpiicc FC=mpif90 ./configure --prefix=$HOME --enable-fortran --enable-parallel
     make
     make install
-    
+    export HDF_ROOT=$HOME/src/p3dfft
+
 
 ## Install FLUSI
 First you'll need to get the newest version using git:  
