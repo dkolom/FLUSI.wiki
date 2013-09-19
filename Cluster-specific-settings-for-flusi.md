@@ -38,6 +38,11 @@ to use the ifort compiler. You should add this to the .bashrc.
 
         export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
 
+ It is necessary to include the HDF lib directory in the
+ LD_LIBRARY_PATH in order to avoid run-time errors for missing objects:
+ 
+        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
+
 * **FLUSI**: set compiler flags:
 
         export FFLAGS="-O3"
@@ -51,6 +56,7 @@ to use the ifort compiler. You should add this to the .bashrc.
         module load hdf5/mpi/1.8.9   
         export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
         export FFLAGS="-O3"
+        export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/smplocal/pub/HDF5/1.8.9/par/lib
 
 ### Job-file
 a sample file for IBM's load leveler:
