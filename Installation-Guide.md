@@ -76,8 +76,8 @@ This is valid of course only for this guide. If you use preinstalled HDF5 or FFT
 
 ### Compiler options
 Before you compile flusi, you have to specify the compiler options. They are specified in the variable FFLAGS
-    export FFLAGS="-O3 -r8"
 
-
-
+    # ifort:
     export FFLAGS="-O3 -xW -fpp -r8"
+    # gfortran:
+    export FFLAGS="-g"
