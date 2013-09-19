@@ -2,6 +2,8 @@
 
 There are currently four steps you will have to follow: FFTW, P3DFFT, HDF5 and FLUSI. You do **not** need to be root, but you need an MPI implementation to be installed.
 
+**Please check out the [cluster specific tips&tricks](https://github.com/pseudospectators/FLUSI/wiki/Cluster-specific-settings-for-flusi) as well!**
+
 ## Install FFTW
 FFTW is the basic fast Fourier transform. It is used by P3DFFT, which is actually only a wrapper for FFTW.
 Note on many machines, FFTW is already installed, but you still have to worry about linking it to flusi. It's not really hard to install FFTW, so we suggest you simply install it in your home folder.
