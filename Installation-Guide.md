@@ -18,6 +18,8 @@ Note on many machines, FFTW is already installed, but you still have to worry ab
 Tell flusi where to find FFTW:
 
     export FFT_ROOT=$HOME/src/fftw-3.3.3
+    # you might want to add this to your .bashrc:
+    echo "export FFT_ROOT=$HOME/src/fftw-3.3.3" >> $HOME/.bashrc
 
 ## Install P3DFFT
 Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW++ anyways, no effort was made to upgrade P3DFFT to the latest version. Note this version flips around indices of the arrays in fortran, so be careful when working in Fourier space.
