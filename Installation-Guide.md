@@ -52,15 +52,32 @@ If HDF5 is properly installed, your compiler already knows where to find it (thi
 
 This is, of course, only an example (from the mesocentre). As for FFTW, you might want to install HDF in your home directory:   
 
-    cd $HOME/src/p3dfft
+    cd $HOME/src/hdf5
     wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.11.tar.gz
     tar vxzf hdf5-1.8.11.tar.gz
-    CC=mpiicc FC=mpif90 ./configure --prefix=$HOME --enable-fortran --enable-parallel
+    CC=mpiicc FC=mpif90 ./configure --prefix=$HOME/src/hdf5 --enable-fortran --enable-parallel
     make
     make install
-    export HDF_ROOT=$HOME/src/p3dfft
+    export HDF_ROOT=$HOME/src/hdf5
 
 
 ## Install FLUSI
 First you'll need to get the newest version using git:  
-`git clone https://github.com/pseudospectators/FLUSI.git`
+
+    git clone https://github.com/pseudospectators/FLUSI.git
+
+To sum up, you have to have specified the following environment variables:
+
+    export FFT_ROOT="${HOME}/src/fftw/"
+    export HDF_ROOT="${HOME}/src/hdf5"
+    export P3DFFT_ROOT="${HOME}/src/p3dfft"
+
+This is valid of course only for this guide. If you use preinstalled HDF5 or FFTW, the variables are different.
+
+### Compiler options
+Before you compile flusi, you have to specify the compiler options. They are specified in the variable FFLAGS
+    export FFLAGS="-O3 -r8"
+
+
+
+    export FFLAGS="-O3 -xW -fpp -r8"
