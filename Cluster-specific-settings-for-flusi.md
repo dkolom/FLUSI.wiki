@@ -57,7 +57,7 @@ to use the ifort compiler. You should add this to the .bashrc.
 Mesocentre is located in Marseille (nord)
 Before doing anything, load ifort compiler + MPI environment:
 
-   module load intel/12.1 mpich2/intel/1.4.1
+    module load intel/12.1 mpich2/intel/1.4.1
 
 * **FFTW**: no special remarks, works as specified in the [install guide](https://github.com/pseudospectators/FLUSI/wiki/Installation-Guide)
 
@@ -88,13 +88,11 @@ Before doing anything, load ifort compiler + MPI environment:
         export FFLAGS="-O3"
 
 * **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
-       
-        export mpif90=ifort
-        export FC=mpiifort
+
+        module load intel/12.1 mpich2/intel/1.4.1       
         export FFT_ROOT="${HOME}/src/fftw-3.3.3"
         export P3DFFT_ROOT="${HOME}/src/p3dfft"
-        module load hdf5/mpi/1.8.9   
-        export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
+        export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/" 
         export FFLAGS="-O3"
 
 
