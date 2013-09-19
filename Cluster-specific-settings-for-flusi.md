@@ -1,7 +1,6 @@
-# Cluster specific settings for flusi
 Let us collect cluster specific tips and tricks here to make live easier for eveybody
 
-## Ada
+# Ada
 Ada is the hybrid cluster at IDRIS.
 Note on ada you do not directly have a `.bashrc` file   
 The comilers and the MPI environment are automatically loaded with the module `compilerwrappers/yes(default)`. Before doing anything, set 
@@ -54,11 +53,11 @@ to use the ifort compiler. You should add this to the .bashrc.
         export FFLAGS="-O3"
 
 
-## Mesocentre
+# Mesocentre
 Mesocentre is located in Marseille (nord)
 
-## Duke
+# Duke
 Is M2P2's home cluster
 
-## Sugiton
+# Sugiton
 This is a machine with Fedora 18 and the gfortran compiler
