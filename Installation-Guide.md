@@ -1,4 +1,4 @@
-# FLUSI install guide
+# FLUSI general install guide
 
 There are currently four steps you will have to follow: FFTW, P3DFFT, HDF5 and FLUSI. You do **not** need to be root, but you need an MPI implementation to be installed.
 
