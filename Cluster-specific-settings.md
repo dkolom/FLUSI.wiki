@@ -7,7 +7,24 @@ Note on ada you do not directly have a `.bashrc` file
 The comilers and the MPI environment are automatically loaded with the module `compilerwrappers/yes(default)`   
 
 * **FFTW**: no special remarks, works as specified in the [install guide](https://github.com/pseudospectators/FLUSI/wiki/Installation-Guide)
-* **P3DFFT**: no special remarks, works as specified in the [install guide](https://github.com/pseudospectators/FLUSI/wiki/Installation-Guide). not this is very fast.
+
+        export FFT_ROOT="${HOME}/src/fftw-3.3.3"
+
+* **P3DFFT**: content of makeinc (in $P3DFFT_ROOT/build):
+
+        DFLAGS = -DFFTW -DESTIMATE -DSTRIDE1
+        CC = mpicc
+        FF = mpiifort
+        FFLAGS = -O3 
+        AR = ar
+        ARFLAGS = -v -r -u
+        LDFLAGS= -O3 -L${FFT_ROOT}/lib -lfftw3 -lm 
+        INCL = -I${FFT_ROOT}/include
+
+  don't forget the include path:
+
+        export P3DFFT_ROOT="${HOME}/src/p3dfft"
+
 * **HDF5**: is preinstalled, so 
 
         module load hdf5/mpi/1.8.9   
