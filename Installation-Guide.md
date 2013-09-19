@@ -7,17 +7,17 @@ FFTW is the basic fast Fourier transform. It is used by P3DFFT, which is actuall
 Note on many machines, FFTW is already installed, but you still have to worry about linking it to flusi. It's not really hard to install FFTW, so we suggest you simply install it in your home folder.
 
     cd $HOME  
-    mkdir src/fftw
-    cd src/fftw
+    mkdir src
+    cd src
     wget http://www.fftw.org/fftw-3.3.3.tar.gz  
     tar vxzf fftw-3.3.3.tar.gz  
-    ./configure --prefix=$HOME/src/fftw --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
+    ./configure --prefix=$HOME/src/fftw-3.3.3 --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
     make
     make install
 
 Tell flusi where to find FFTW:
 
-    export FFT_ROOT=$HOME/src/fftw
+    export FFT_ROOT=$HOME/src/fftw-3.3.3
 
 ## Install P3DFFT
 Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW++ anyways, no effort was made to upgrade P3DFFT to the latest version. Note this version flips around indices of the arrays in fortran, so be careful when working in Fourier space.
