@@ -1,0 +1,41 @@
+# FLUSI install guide
+
+There are currently four steps you will have to follow: FFTW, P3DFFT, HDF5 and FLUSI. You do **not** need to be root. 
+
+## Install FFTW
+FFTW is the basic fast Fourier transform. It is used by P3DFFT, which is actually only a wrapper for FFTW.
+Note on many machines, FFTW is already installed, but you still have to worry about linking it to flusi. It's not really hard to install FFTW, so we suggest you simply install it in your home folder.
+
+    cd $HOME  
+    mkdir src
+    cd src/
+    wget http://www.fftw.org/fftw-3.3.3.tar.gz  
+    tar vxzf fftw-3.3.3.tar.gz  
+    ./configure --prefix=$HOME/src --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
+    make
+    make install
+    # this will tell flusi where to find FFTW:
+    export FFT_ROOT=$HOME/src
+
+## Install P3DFFT
+Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW++ anyways, no effort was made to upgrade P3DFFT to the latest version. Note this version flips around indices of the arrays in fortran, so be careful when working in Fourier space.
+
+## Install HDF5
+Flusi saves most of its output in *.h5 files, since the HDF5 library solved previous problems with the domain decomposition. HDF5 handels the ordering of data for us.
+As for FFTW, on many machines this can be installed from the official software repos. In this case, it is sufficient to tell Flusi where HDF5 lives:   
+
+    export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/
+
+This is, of course, only an example (from the mesocentre). As for FFTW, you might want to install HDF in your home directory:   
+
+    cd $HOME/src
+    wget http://www.hdfgroup.org/ftp/HDF5/current/src/hdf5-1.8.11.tar.gz
+    tar vxzf hdf5-1.8.11.tar.gz
+    CC=mpiicc FC=mpif90 ./configure --prefix=$HOME --enable-fortran --enable-parallel
+    make
+    make install
+    
+
+## Install FLUSI
+First you'll need to get the newest version using git:  
+`git clone https://github.com/pseudospectators/FLUSI.git`
