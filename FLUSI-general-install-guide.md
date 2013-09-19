@@ -1,10 +1,8 @@
-# FLUSI general install guide
-
 There are currently four steps you will have to follow: FFTW, P3DFFT, HDF5 and FLUSI. You do **not** need to be root, but you need an MPI implementation to be installed.
 
 **Please check out the [cluster specific tips&tricks](https://github.com/pseudospectators/FLUSI/wiki/Cluster-specific-settings-for-flusi) as well!**
 
-## Install FFTW
+# Install FFTW
 FFTW is the basic fast Fourier transform. It is used by P3DFFT, which is actually only a wrapper for FFTW.
 Note on many machines, FFTW is already installed, but you still have to worry about linking it to flusi. It's not really hard to install FFTW, so we suggest you simply install it in your home folder.
 
@@ -23,7 +21,7 @@ Tell flusi where to find FFTW:
     # you might want to add this to your .bashrc:
     echo "export FFT_ROOT=$HOME/src/fftw-3.3.3" >> $HOME/.bashrc
 
-## Install P3DFFT
+# Install P3DFFT
 Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW++ anyways, no effort was made to upgrade P3DFFT to the latest version. Note this version flips around indices of the arrays in fortran, so be careful when working in Fourier space.
 Please jump to the last point (install flusi) and clone the repository. It contains the file `p3dfft.2.3.2_fixed.tar.gz`. Extract it to `$HOME/src/p3dfft`
 
@@ -48,7 +46,7 @@ Tell flusi where to find P3DFFT:
 
     export P3DFFT_ROOT=${HOME}/src/p3dfft/
 
-## Install HDF5
+# Install HDF5
 Flusi saves most of its output in *.h5 files, since the HDF5 library solved previous problems with the domain decomposition. HDF5 handels the ordering of data for us.
 As for FFTW, on many machines this can be installed from the official software repos. In this case, it is sufficient to tell Flusi where HDF5 lives:   
 
@@ -69,7 +67,7 @@ This is, of course, only an example (from the mesocentre). As for FFTW, you migh
     export HDF_ROOT=$HOME/src/hdf5
 
 
-## Install FLUSI
+# Install FLUSI
 First you'll need to get the newest version using git:  
 
     git clone https://github.com/pseudospectators/FLUSI.git
