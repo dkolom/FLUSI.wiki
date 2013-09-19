@@ -1,6 +1,6 @@
 # FLUSI install guide
 
-There are currently four steps you will have to follow: FFTW, P3DFFT, HDF5 and FLUSI. You do **not** need to be root. 
+There are currently four steps you will have to follow: FFTW, P3DFFT, HDF5 and FLUSI. You do **not** need to be root, but you need an MPI implementation to be installed.
 
 ## Install FFTW
 FFTW is the basic fast Fourier transform. It is used by P3DFFT, which is actually only a wrapper for FFTW.
@@ -14,11 +14,31 @@ Note on many machines, FFTW is already installed, but you still have to worry ab
     ./configure --prefix=$HOME/src/fftw --enable-sse2 --enable-openmp  --enable-mpi CXX=icpc CC=icc
     make
     make install
-    # this will tell flusi where to find FFTW:
+
+Tell flusi where to find FFTW:
+
     export FFT_ROOT=$HOME/src/fftw
 
 ## Install P3DFFT
 Note we currently use an old version of P3DFFT. Since we'll replace this by FFTW++ anyways, no effort was made to upgrade P3DFFT to the latest version. Note this version flips around indices of the arrays in fortran, so be careful when working in Fourier space.
+Please jump to the last point (install flusi) and clone the repository. It contains the file `p3dfft.2.3.2_fixed.tar.gz`. Extract it to `$HOME/src/p3dfft`
+
+    cd $HOME/src/p3dfft/build
+
+edit the file makeinc:
+
+    DFLAGS = -DFFTW -DESTIMATE -DSTRIDE1
+    CC = mpiicc
+    FF = mpif90 -c
+    FFLAGS = -O3
+    AR = ar
+    ARFLAGS = -v -r -u
+    LDFLAGS= -O3 -L${HOME}/src/fftw/lib -lfftw3 -lm
+    INCL = -I${HOME}/src/fftw/include
+
+Tell flusi where to find P3DFFT:
+
+    export P3DFFT_ROOT=${HOME}/src/p3dfft/
 
 ## Install HDF5
 Flusi saves most of its output in *.h5 files, since the HDF5 library solved previous problems with the domain decomposition. HDF5 handels the ordering of data for us.
