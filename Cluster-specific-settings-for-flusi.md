@@ -177,4 +177,22 @@ a sample OAR job file for the OARSUB system running on the mesocentre:
 Is M2P2's home cluster
 
 # Sugiton
-This is a machine with Fedora 18 and the gfortran compiler
+This is a machine with Fedora 18 and the gfortran compiler. 
+
+* HDF5 I've simply installed
+
+        sudo yum install hdf5-mpich hdf5-mpich-devel
+
+  There is then no need to set HDF_ROOT. 
+
+* P3DFFT: the contents of the makeinc are:
+
+        CC = mpicc
+        FF = f95 -c -I/home/tommy/fftw/include -I/usr/include/mpich2-x86_64
+        FFLAGS = -O3 
+        AR = ar
+        ARFLAGS = -v -r -u
+        LDFLAGS= -O3 -L/home/tommy/fftw/lib -lfftw3 -lm 
+        INCL = -I/home/tommy/fftw/include
+
+ 
