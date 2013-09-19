@@ -52,6 +52,54 @@ to use the ifort compiler. You should add this to the .bashrc.
         export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
         export FFLAGS="-O3"
 
+### Job-file
+a sample file for IBM's load leveler:
+
+    #!/bin/bash
+    # submit with: llsubmit timing.ll
+    # number of nodes:
+    # @ total_tasks = 32
+    # @ job_name = smc128.bc3.8
+    # @ job_type    = parallel
+    # @ output = $(job_name).$(jobid)
+    # @ error =  $(job_name).$(jobid)
+    # @ wall_clock_limit = 10:00:00
+    # @ queue
+
+    PARAMSFILE=PARAMS_smc.ini
+    PROGFILE=mhd
+    echo "Starting job"
+    echo "Copying stuff to temp (working) directory:"
+    
+    if [ ! -f $PROGFILE ]; then
+        echo $PROGFILE "not found!"
+        exit
+    fi
+    if [ ! -f $PARAMSFILE ]; then
+        echo $PARAMSFILE "not found!"
+        exit
+    fi
+
+    echo "Copying files to run directory"
+
+    #cp $PARAMSFILE $TMPDIR
+    #cp $PROGFILE $TMPDIR
+    #cd $TMPDIR
+    #echo "files in temp dir:"
+    #ls
+
+    echo "Starting simulation"
+    mkdir -p fields
+    poe ./$PROGFILE $PARAMSFILE
+    echo "Finished simulation"
+    echo "Copying data back"
+    
+    #rm -rf fields
+    #mv $TMPDIR/fields .
+    
+    #rm -f *vt
+    #mv $TMPDIR/*vt .
+    echo "Finished job"
 
 # Mesocentre
 Mesocentre is located in Marseille (nord)
@@ -95,7 +143,26 @@ Before doing anything, load ifort compiler + MPI environment:
         export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/" 
         export FFLAGS="-O3"
 
+### Job-file
+a sample OAR job file for the OARSUB system running on the mesocentre:
+    #!/bin/bash
+    #OAR -n FLUSI_A
+    #OAR -p cluster
+    #OAR -l nodes=1/core=8, walltime=24:00:00
+    #OAR -O FLUSI.%jobid%.output
+    #OAR -E FLUSI.%jobid%.ERROR
+    #OAR --project 13b016
+    #cat $OAR_NODEFILE
+    module load mpich2/intel/1.4.1 intel/12.1
+    #MPI_ARCH_PATH=/softs/openmpi/intel/1.4.5
+    #/softs/openmpi/intel/1.4.5/bin/mpirun -machinefile $OAR_NODEFILE -n 12 ./main PARAMS_test.ini
 
+    /softs/mpich2/intel/1.4.1/bin/mpirun -n 8 ./flusi PARAMS_test_fsi.ini
+    
+    #------------------------------------
+    # run: oarsub -S ./job.oar
+    # note job.oar must be executable
+    #------------------------------------
 
 
 
