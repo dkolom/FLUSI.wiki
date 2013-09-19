@@ -7,6 +7,7 @@ Note on ada you do not directly have a `.bashrc` file
 The comilers and the MPI environment are automatically loaded with the module `compilerwrappers/yes(default)`. Before doing anything, set 
 
         export mpif90=ifort
+        export FC=mpiifort
 
 to use the ifort compiler. You should add this to the .bashrc.
     
