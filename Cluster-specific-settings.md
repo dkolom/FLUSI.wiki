@@ -4,7 +4,12 @@ Let us collect cluster specific tips and tricks here to make live easier for eve
 ## Ada
 Ada is the hybrid cluster at IDRIS.
 Note on ada you do not directly have a `.bashrc` file   
-The comilers and the MPI environment are automatically loaded with the module `compilerwrappers/yes(default)`   
+The comilers and the MPI environment are automatically loaded with the module `compilerwrappers/yes(default)`. Before doing anything, set 
+
+        export mpif90=ifort
+
+to use the ifort compiler. You should add this to the .bashrc.
+    
 
 * **FFTW**: no special remarks, works as specified in the [install guide](https://github.com/pseudospectators/FLUSI/wiki/Installation-Guide)
 
