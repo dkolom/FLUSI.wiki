@@ -55,6 +55,10 @@ to use the ifort compiler. You should add this to the .bashrc.
 
 # Mesocentre
 Mesocentre is located in Marseille (nord)
+Before doing anything, load ifort compiler + MPI environment:
+
+   module load intel/12.1 mpich2/intel/1.4.1
+
 * **FFTW**: no special remarks, works as specified in the [install guide](https://github.com/pseudospectators/FLUSI/wiki/Installation-Guide)
 
         export FFT_ROOT="${HOME}/src/fftw-3.3.3"
@@ -70,18 +74,14 @@ Mesocentre is located in Marseille (nord)
         LDFLAGS= -O3 -L${FFT_ROOT}/lib -lfftw3 -lm 
         INCL = -I${FFT_ROOT}/include
 
-
+  then just type `make`
   don't forget the include path:
 
         export P3DFFT_ROOT="${HOME}/src/p3dfft"
 
-* **HDF5**: is preinstalled, so 
-
-        module load hdf5/mpi/1.8.9   
-
- then set the path   
-
-        export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
+* **HDF5**: is preinstalled, just type 
+        
+        export HDF_ROOT="/LOGINSTO/softs/hdf5/intel/1.8.8/"  
 
 * **FLUSI**: set compiler flags:
 
