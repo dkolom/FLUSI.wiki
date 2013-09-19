@@ -43,6 +43,17 @@ to use the ifort compiler. You should add this to the .bashrc.
 
         export FFLAGS="-O3"
 
+* **SUMMARY**: After installation, in my .bash_profile, the following is appended (for simpler copy/paste):
+       
+        export mpif90=ifort
+        export FC=mpiifort
+        export FFT_ROOT="${HOME}/src/fftw-3.3.3"
+        export P3DFFT_ROOT="${HOME}/src/p3dfft"
+        module load hdf5/mpi/1.8.9   
+        export HDF_ROOT=/smplocal/pub/HDF5/1.8.9/par/  
+        export FFLAGS="-O3"
+
+
 ## Mesocentre
 Mesocentre is located in Marseille (nord)
 
