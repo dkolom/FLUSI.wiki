@@ -40,6 +40,7 @@ edit the file makeinc:
 
 Then just make:
 
+    make clean
     make
 
 Tell flusi where to find P3DFFT:
