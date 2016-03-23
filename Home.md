@@ -1,3 +1,6 @@
+WARNING: THIS IS A VERY OLD VERSION OF FLUSI
+For the latest stable version, check out pseudospectators/FLUSI
+
 Welcome to the FLUSI wiki!
 
 ## Install guide
